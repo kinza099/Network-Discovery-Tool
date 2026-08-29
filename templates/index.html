@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Discovery Tool</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">◈</span>
+            <div>
+                <h1>Network Discovery Tool</h1>
+                <p class="subtitle">Discover devices, open ports &amp; hostnames on your LAN</p>
+            </div>
+        </div>
+        <div class="status-pill" id="scapy-status">
+            {% if scapy_available %}
+                <span class="dot dot-green"></span> ARP mode available
+            {% else %}
+                <span class="dot dot-amber"></span> Ping-sweep mode (no scapy/root)
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="controls">
+        <div class="field">
+            <label for="subnet">Target subnet (CIDR)</label>
+            <input type="text" id="subnet" value="{{ default_subnet }}" placeholder="192.168.1.0/24">
+        </div>
+        <div class="field checkbox-field">
+            <label class="switch">
+                <input type="checkbox" id="scan-ports" checked>
+                <span class="slider"></span>
+            </label>
+            <span>Scan common ports per host</span>
+        </div>
+        <button id="scan-btn" class="btn-primary">
+            <span id="scan-btn-text">Start Scan</span>
+        </button>
+    </section>
+
+    <section class="progress-section" id="progress-section" style="display:none;">
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">Scanning...</p>
+    </section>
+
+    <section class="summary" id="summary" style="display:none;">
+        <div class="summary-card">
+            <span class="summary-number" id="summary-hosts">0</span>
+            <span class="summary-label">Hosts Found</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number" id="summary-ports">0</span>
+            <span class="summary-label">Open Ports</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number" id="summary-time">0s</span>
+            <span class="summary-label">Scan Time</span>
+        </div>
+    </section>
+
+    <section class="results">
+        <div id="empty-state" class="empty-state">
+            <span class="empty-icon">⌁</span>
+            <p>No scan yet. Enter a subnet above and hit <strong>Start Scan</strong>.</p>
+        </div>
+        <div id="results-grid" class="results-grid"></div>
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
